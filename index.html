@@ -5,61 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#b81d38" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="IshQk" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23b81d38'/%3E%3Ctext x='50' y='66' font-size='54' text-anchor='middle'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E" />
   <title>IshQk</title>
   <style>
-    /* =========================================
-       COLOR THEMES & PRINTED HEART BACKDROP
-       ========================================= */
     :root {
-      --bg-base: #f6e7e2;
-      --bg-tint: #fff3f0;
-      --app-bg: #fffcfb;
-      --surface: #ffffff;
-      --accent: #b81d38;
-      --accent-hover: #99142c;
-      --accent-soft: #fde8ec;
-      --text: #271e22;
-      --muted: #7a686e;
-      --border: #f1d4dc;
+      --bg-base: #f6e7e2; --bg-tint: #fff3f0; --app-bg: #fffcfb; --surface: #ffffff;
+      --accent: #b81d38; --accent-hover: #99142c; --accent-soft: #fde8ec;
+      --text: #271e22; --muted: #7a686e; --border: #f1d4dc;
     }
+    body.theme-bow-tulip { --bg-base: #f9e4ec; --bg-tint: #fff2f6; --accent: #d95b7a; --accent-hover: #bf4462; --accent-soft: #ffe6ed; --border: #f5ced9; }
+    body.theme-dusk-cat { --bg-base: #3f4363; --bg-tint: #593d52; --accent: #b83b5e; --accent-hover: #9c2c4c; --accent-soft: #fbe6ed; --border: #ecccd7; }
+    body.theme-butter-chick { --bg-base: #f7ebd2; --bg-tint: #fff6e0; --accent: #d96b43; --accent-hover: #bd5631; --accent-soft: #fff0d6; --border: #f5dfb3; }
 
-    body.theme-bow-tulip {
-      --bg-base: #f9e4ec;
-      --bg-tint: #fff2f6;
-      --accent: #d95b7a;
-      --accent-hover: #bf4462;
-      --accent-soft: #ffe6ed;
-      --border: #f5ced9;
-    }
-
-    body.theme-dusk-cat {
-      --bg-base: #3f4363;
-      --bg-tint: #593d52;
-      --accent: #b83b5e;
-      --accent-hover: #9c2c4c;
-      --accent-soft: #fbe6ed;
-      --border: #ecccd7;
-    }
-
-    body.theme-butter-chick {
-      --bg-base: #f7ebd2;
-      --bg-tint: #fff6e0;
-      --accent: #d96b43;
-      --accent-hover: #bd5631;
-      --accent-soft: #fff0d6;
-      --border: #f5dfb3;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
       background-color: var(--bg-base);
@@ -67,34 +24,11 @@
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%23b81d38' fill-opacity='0.14'%3E%3Cpath d='M22 24c-2.5-4.5-9-4.5-11.5 0-2 3.6.5 8.2 5.75 11.8 5.25-3.6 7.75-8.2 5.75-11.8z'/%3E%3Cpath d='M68 62c-2.5-4.5-9-4.5-11.5 0-2 3.6.5 8.2 5.75 11.8 5.25-3.6 7.75-8.2 5.75-11.8z'/%3E%3C/g%3E%3C/svg%3E"),
         linear-gradient(145deg, var(--bg-base) 0%, var(--bg-tint) 100%);
       background-size: 90px 90px, 100% 100%;
-      color: var(--text);
-      height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      position: relative;
+      color: var(--text); height: 100dvh; display: flex; justify-content: center; align-items: center; overflow: hidden;
     }
 
-    /* =========================================
-       FLOATING AMBIENT BACKGROUND
-       ========================================= */
-    .floating-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .floater {
-      position: absolute;
-      bottom: -48px;
-      opacity: 0;
-      user-select: none;
-      animation: floatKitty linear infinite;
-    }
-
+    .floating-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .floater { position: absolute; bottom: -48px; opacity: 0; user-select: none; animation: floatKitty linear infinite; }
     @keyframes floatKitty {
       0% { transform: translateY(0) rotate(-6deg) scale(0.9); opacity: 0; }
       15% { opacity: 0.42; }
@@ -103,726 +37,126 @@
       100% { transform: translateY(-112vh) translateX(-8px) rotate(-5deg) scale(1.08); opacity: 0; }
     }
 
-    /* =========================================
-       NATIVE APP SHELL CONTAINER
-       ========================================= */
     .app-shell {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 450px;
-      height: 100dvh;
-      max-height: 860px;
-      background: var(--app-bg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      position: relative; z-index: 1; width: 100%; max-width: 450px; height: 100dvh; max-height: 860px;
+      background: var(--app-bg); display: flex; flex-direction: column; overflow: hidden;
       box-shadow: 0 24px 60px rgba(39, 30, 34, 0.22);
     }
+    @media (min-width: 500px) { .app-shell { height: 92dvh; border-radius: 32px; border: 1px solid var(--border); } }
 
-    @media (min-width: 500px) {
-      .app-shell {
-        height: 92dvh;
-        border-radius: 32px;
-        border: 1px solid var(--border);
-      }
-    }
+    /* +91 PHONE INPUT GROUP */
+    .phone-group { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 11px; background: #fffdfd; overflow: hidden; }
+    .phone-group:focus-within { border-color: var(--accent); background: #fff; }
+    .phone-prefix { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.88rem; padding: 10px 11px; border-right: 1px solid var(--border); user-select: none; flex-shrink: 0; }
+    .phone-group input { border: none !important; border-radius: 0 !important; background: transparent !important; flex: 1; min-width: 0; }
 
-    /* =========================================
-       FIXED TOP APP BAR
-       ========================================= */
+    /* APP HEADER & BODY */
     .app-header {
-      flex-shrink: 0;
-      padding: 14px 18px 12px;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.85),
-        rgba(255, 255, 255, 0.85) 10px,
-        var(--accent-soft) 10px,
-        var(--accent-soft) 20px
-      );
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      flex-shrink: 0; padding: 12px 16px;
+      background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.85), rgba(255,255,255,0.85) 10px, var(--accent-soft) 10px, var(--accent-soft) 20px);
+      border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
+    .brand-group { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .app-logo { width: 36px; height: 36px; flex-shrink: 0; border-radius: 11px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.1; }
+    .brand-text p { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .theme-switcher { display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.9); padding: 5px 8px; border-radius: 999px; border: 1px solid var(--border); flex-shrink: 0; }
+    .theme-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.22); }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .app-body { flex: 1; overflow-y: auto; padding: 16px 16px 24px; }
+    .tab-panel { display: none; animation: screenIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes screenIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    .app-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      box-shadow: 0 4px 10px rgba(184, 29, 56, 0.25);
-    }
-
-    .brand-text h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-text p {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .theme-switcher {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 5px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-
-    .theme-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      cursor: pointer;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
-      transition: transform 0.15s ease;
-    }
-
-    .theme-dot:hover {
-      transform: scale(1.2);
-    }
-
-    /* =========================================
-       SCROLLABLE APP VIEWPORT (SCREENS)
-       ========================================= */
-    .app-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 16px 24px;
-      scroll-behavior: smooth;
-    }
-
-    .app-body::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .app-body::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 999px;
-    }
-
-    .tab-panel {
-      display: none;
-      animation: screenIn 0.22s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes screenIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =========================================
-       FIXED BOTTOM NAVIGATION DOCK
-       ========================================= */
     .bottom-nav {
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      flex-shrink: 0; background: rgba(255,255,255,0.96); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
+    .nav-item { background: transparent; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 12px; color: var(--muted); cursor: pointer; }
+    .nav-item .nav-icon { font-size: 1.15rem; }
+    .nav-item .nav-label { font-size: 0.66rem; font-weight: 600; }
+    .nav-item.active { color: var(--accent); background: var(--accent-soft); }
 
-    .nav-item {
-      background: transparent;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 6px 2px;
-      border-radius: 12px;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .nav-item .nav-icon {
-      font-size: 1.15rem;
-      line-height: 1;
-      transition: transform 0.18s ease;
-    }
-
-    .nav-item .nav-label {
-      font-size: 0.66rem;
-      font-weight: 600;
-    }
-
-    .nav-item.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .nav-item.active .nav-icon {
-      transform: translateY(-1px) scale(1.08);
-    }
-
-    /* =========================================
-       CARDS, BUTTONS & FORMS
-       ========================================= */
+    /* SHARED UI ELEMENTS */
     .act-card {
-      background-color: var(--accent-soft);
-      background-image: radial-gradient(rgba(184, 29, 56, 0.1) 1.3px, transparent 1.3px);
-      background-size: 18px 18px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 18px;
-      margin-bottom: 16px;
-      text-align: center;
+      background-color: var(--accent-soft); background-image: radial-gradient(rgba(184,29,56,0.1) 1.3px, transparent 1.3px);
+      background-size: 18px 18px; border: 1px solid var(--border); border-radius: 18px; padding: 20px 16px; margin-bottom: 14px; text-align: center;
     }
+    .act-heading { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
+    .act-text { font-size: 1.06rem; line-height: 1.5; font-weight: 600; }
 
-    .act-heading {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .act-text {
-      font-size: 1.08rem;
-      line-height: 1.5;
-      font-weight: 600;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .btn-row, .form-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .form-row > * { flex: 1; min-width: 130px; }
 
     button.primary-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-      flex: 1;
-      box-shadow: 0 4px 12px rgba(184, 29, 56, 0.2);
-      transition: transform 0.15s ease, background 0.2s ease;
+      border: none; border-radius: 13px; padding: 11px 16px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      background: var(--accent); color: #fff; flex: 1; box-shadow: 0 4px 12px rgba(184, 29, 56, 0.18);
     }
+    button.primary-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    button.primary-btn:disabled { background: #77b88d; box-shadow: none; cursor: default; }
+    button.secondary-btn { border: none; border-radius: 13px; padding: 11px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; background: #f3ebed; color: var(--muted); }
 
-    button.primary-btn:hover:not(:disabled) {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
+    .stats-bar, .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-box, .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .stat-box strong, .kpi-card strong { display: block; font-size: 1.35rem; color: var(--accent); }
+    .stat-box span, .kpi-card span { font-size: 0.75rem; color: var(--muted); }
 
-    button.primary-btn:disabled {
-      background: #77b88d;
-      box-shadow: none;
-      cursor: default;
-    }
+    .garden-title, .starters-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
+    .garden-grid { min-height: 62px; background: var(--surface); border: 1px dashed var(--border); border-radius: 16px; padding: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 1.4rem; }
+    .empty-msg { font-size: 0.82rem; color: var(--muted); text-align: center; padding: 8px 0; }
 
-    button.secondary-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: #f3ebed;
-      color: var(--muted);
+    .box-form, .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 16px; }
+    input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px; font-size: 0.88rem; color: var(--text); background: #fffdfd; outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; }
+    textarea { resize: vertical; min-height: 70px; margin-bottom: 9px; }
 
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .starter-chips, .filter-row, .reactions-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip { background: var(--accent-soft); color: var(--accent); border: none; border-radius: 999px; padding: 5px 10px; font-size: 0.73rem; font-weight: 600; cursor: pointer; }
+    .filter-btn { background: #f5ecee; color: var(--muted); border: none; border-radius: 999px; padding: 5px 11px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: var(--accent); color: #fff; }
 
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .section-header h2, .chart-card h3 { font-size: 0.94rem; font-weight: 700; }
+    .meta-count { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
 
-    .stat-box strong {
-      display: block;
-      font-size: 1.35rem;
-      color: var(--accent);
-    }
+    .cards-stack { display: flex; flex-direction: column; gap: 10px; }
+    .item-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 14px; padding: 13px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; flex-wrap: wrap; }
+    .card-title { font-weight: 700; font-size: 0.92rem; }
+    .tag { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 4px; background: var(--accent-soft); color: var(--accent); }
+    .tag.alt { background: #f3effa; color: #6b4fa1; }
+    .tag.green { background: #eef7f2; color: #2b6e4e; }
+    .note-body { font-size: 0.88rem; line-height: 1.45; margin-bottom: 8px; white-space: pre-wrap; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--muted); gap: 8px; flex-wrap: wrap; }
+    .card-actions { display: flex; align-items: center; gap: 8px; }
 
-    .stat-box span {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .whatsapp-btn { background: #e7f8ee; color: #167a3e; border: 1px solid #bce8ce; border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .whatsapp-btn:hover { background: #d2f3df; }
+    .delete-btn { background: transparent; border: none; color: #b5838d; font-size: 0.74rem; cursor: pointer; }
+    .react-btn { background: #fff7f9; border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
 
-    .garden-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
+    .nudge-banner { background: #fff9ec; border: 1px solid #f5dfa8; color: #6e5214; border-radius: 14px; padding: 10px 12px; font-size: 0.81rem; margin-bottom: 14px; }
+    .jar-hero { background: linear-gradient(135deg, var(--accent-soft) 0%, #fff4e6 100%); border: 1px solid var(--border); border-radius: 16px; padding: 15px; text-align: center; margin-bottom: 15px; }
+    .jar-hero p { font-size: 0.83rem; color: var(--muted); margin-bottom: 10px; }
+    .spotlight-box { background: #fff; border: 1px dashed var(--accent); border-radius: 12px; padding: 12px; margin-top: 12px; text-align: left; display: none; }
+    .spotlight-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
 
-    .garden-grid {
-      min-height: 64px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.4rem;
-    }
-
-    .garden-grid span {
-      display: inline-block;
-      animation: popIn 0.3s ease;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.4); opacity: 0; }
-      80% { transform: scale(1.15); }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .empty-msg {
-      font-size: 0.83rem;
-      color: var(--muted);
-      text-align: center;
-      padding: 8px 0;
-    }
-
-    .box-form {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
-    }
-
-    .form-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 9px;
-      flex-wrap: wrap;
-    }
-
-    input[type="text"],
-    input[type="date"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      font-size: 0.88rem;
-      color: var(--text);
-      background: #fffdfd;
-      outline: none;
-    }
-
-    input[type="text"]:focus,
-    input[type="date"]:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--accent);
-      background: #ffffff;
-    }
-
-    .form-row > * {
-      flex: 1;
-      min-width: 130px;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 72px;
-      margin-bottom: 9px;
-    }
-
-    .starters-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .starter-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: none;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .section-header h2 {
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .meta-count {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .cards-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .note-card,
-    .person-card,
-    .memory-card,
-    .wall-card,
-    .milestone-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
-      padding: 13px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.02);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .circle-tag,
-    .mood-tag,
-    .occasion-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-left: 4px;
-    }
-
-    .circle-tag {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .mood-tag {
-      background: #f3effa;
-      color: #6b4fa1;
-    }
-
-    .occasion-tag {
-      background: #eef7f2;
-      color: #2b6e4e;
-    }
-
-    .note-body {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      margin-bottom: 8px;
-      white-space: pre-wrap;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .delete-btn {
-      background: transparent;
-      border: none;
-      color: #b5838d;
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
-
-    .delete-btn:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .nudge-banner {
-      background: #fff9ec;
-      border: 1px solid #f5dfa8;
-      color: #6e5214;
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 0.82rem;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
-    }
-
-    .filter-btn {
-      flex-shrink: 0;
-      background: #f5ecee;
-      color: var(--muted);
-      border: none;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .jar-hero {
-      background: linear-gradient(135deg, var(--accent-soft) 0%, #fff4e6 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .jar-hero p {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .spotlight-box {
-      background: #ffffff;
-      border: 1px dashed var(--accent);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-      text-align: left;
-      display: none;
-    }
-
-    .spotlight-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .reactions-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin: 6px 0 8px;
-    }
-
-    .react-btn {
-      background: #fff7f9;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .react-btn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .kpi-card strong {
-      display: block;
-      font-size: 1.35rem;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-
-    .kpi-card span {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .chart-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 18px;
-    }
-
-    .chart-card h3 {
-      font-size: 0.9rem;
-      margin-bottom: 10px;
-    }
-
-    .bar-row {
-      margin-bottom: 9px;
-    }
-
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 9px;
-      background: #f8eff1;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .countdown-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: #fff4e6;
-      color: #b86b14;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .countdown-pill.today {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .tip-box {
-      background: #fff8fa;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .export-card {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .export-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .export-btn {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .bar-row { margin-bottom: 9px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; font-weight: 600; }
+    .bar-track { width: 100%; height: 9px; background: #f8eff1; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+    .countdown-pill { font-size: 0.72rem; font-weight: 700; background: #fff4e6; color: #b86b14; padding: 3px 8px; border-radius: 999px; }
+    .countdown-pill.today { background: var(--accent); color: #fff; }
+    .export-card { margin-top: 16px; background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); }
+    .export-btn { background: var(--accent-soft); color: var(--accent); border: none; border-radius: 8px; padding: 6px 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer; margin-left: 6px; }
   </style>
 </head>
 <body>
-  <!-- FLOATING CATS, BOWS & HEARTS ANIMATION LAYER -->
   <div class="floating-bg" id="floatingBg" aria-hidden="true"></div>
 
-  <!-- NATIVE APP SHELL -->
   <div class="app-shell">
-    <!-- TOP APP HEADER -->
     <header class="app-header">
       <div class="brand-group">
         <div class="app-logo">🐱</div>
@@ -831,73 +165,51 @@
           <p id="todayDate"></p>
         </div>
       </div>
-
-      <div class="theme-switcher" title="Switch App Theme">
-        <button type="button" class="theme-dot" data-theme="" style="background: #b81d38;" aria-label="Crimson Hearts"></button>
-        <button type="button" class="theme-dot" data-theme="theme-bow-tulip" style="background: #d95b7a;" aria-label="Pink Bow"></button>
-        <button type="button" class="theme-dot" data-theme="theme-dusk-cat" style="background: #595b80;" aria-label="Twilight Cat"></button>
-        <button type="button" class="theme-dot" data-theme="theme-butter-chick" style="background: #d96b43;" aria-label="Warm Honey"></button>
+      <div class="theme-switcher">
+        <button type="button" class="theme-dot" data-theme="" style="background: #b81d38;"></button>
+        <button type="button" class="theme-dot" data-theme="theme-bow-tulip" style="background: #d95b7a;"></button>
+        <button type="button" class="theme-dot" data-theme="theme-dusk-cat" style="background: #595b80;"></button>
+        <button type="button" class="theme-dot" data-theme="theme-butter-chick" style="background: #d96b43;"></button>
       </div>
     </header>
 
-    <!-- SCROLLABLE SCREEN AREA -->
     <main class="app-body" id="appBody">
-      <!-- SCREEN 1: DAILY KINDNESS -->
+      <!-- TAB 1: DAILY -->
       <section class="tab-panel active" id="dailyTab">
         <div class="act-card">
           <div class="act-heading">Today's Act of IshQk</div>
-          <p class="act-text" id="kindnessText">Loading...</p>
+          <p class="act-text" id="kindnessText"></p>
         </div>
-
         <div class="btn-row">
           <button class="primary-btn" id="doneBtn">I did it ❤️</button>
           <button class="secondary-btn" id="undoBtn" style="display: none;">Undo</button>
         </div>
-
         <div class="stats-bar">
-          <div class="stat-box">
-            <strong id="streakCount">0</strong>
-            <span>Day Streak</span>
-          </div>
-          <div class="stat-box">
-            <strong id="heartCount">0</strong>
-            <span>Hearts Planted</span>
-          </div>
+          <div class="stat-box"><strong id="streakCount">0</strong><span>Day Streak</span></div>
+          <div class="stat-box"><strong id="heartCount">0</strong><span>Hearts Planted</span></div>
         </div>
-
         <div class="garden-title">Your Heart Garden</div>
-        <div class="garden-grid" id="heartGarden">
-          <span class="empty-msg">Complete today's act to plant your first heart 🌱</span>
-        </div>
+        <div class="garden-grid" id="heartGarden"></div>
       </section>
 
-      <!-- SCREEN 2: ISHQK NOTES -->
+      <!-- TAB 2: NOTES + WHATSAPP -->
       <section class="tab-panel" id="notesTab">
         <form class="box-form" id="noteForm">
           <div class="form-row">
-            <select id="personSelect">
-              <option value="">-- Choose from Circles --</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
-            <select id="circleSelect">
-              <option value="Love">Love</option>
-              <option value="Family">Family</option>
-              <option value="Friends">Friends</option>
-              <option value="Work Family">Work Family</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
+            <select id="personSelect"></select>
+            <select id="circleSelect" data-custom="noteCustomCircle"></select>
           </div>
-
           <div class="form-row" id="noteCustomCircleRow" style="display: none;">
-            <input type="text" id="noteCustomCircleInput" placeholder="" aria-label="Custom circle" />
+            <input type="text" id="noteCustomCircle" placeholder="" />
           </div>
-
           <div class="form-row">
             <input type="text" id="recipientInput" placeholder="Recipient name" required />
+            <div class="phone-group">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="recipientPhoneInput" maxlength="10" placeholder="WhatsApp number" />
+            </div>
           </div>
-
-          <textarea id="messageInput" placeholder="Write a short note of appreciation..." required></textarea>
-
+          <textarea id="messageInput" placeholder="Write a note of appreciation..." required></textarea>
           <div class="starters-label">Tap a quick starter:</div>
           <div class="starter-chips" id="starterChips">
             <button type="button" class="chip" data-text="Thank you for always showing up when I need support. ">+ Grateful</button>
@@ -905,77 +217,41 @@
             <button type="button" class="chip" data-text="Just wanted to remind you how much your kindness brightens my week. ">+ Brightens week</button>
             <button type="button" class="chip" data-text="Having you in my life makes every day feel warmer. ">+ Love note</button>
           </div>
-
           <button type="submit" class="primary-btn" style="width: 100%;">Save IshQk Note 💌</button>
         </form>
-
-        <div class="section-header">
-          <h2>Saved Notes</h2>
-          <span class="meta-count" id="notesCount">0 notes</span>
-        </div>
-
-        <div class="cards-stack" id="notesList">
-          <p class="empty-msg">No notes yet. Write your first appreciation note above!</p>
-        </div>
+        <div class="section-header"><h2>Saved Notes</h2><span class="meta-count" id="notesCount">0 notes</span></div>
+        <div class="cards-stack" id="notesList"></div>
       </section>
 
-      <!-- SCREEN 3: CIRCLES -->
+      <!-- TAB 3: CIRCLES -->
       <section class="tab-panel" id="circlesTab">
         <div class="nudge-banner" id="nudgeBanner" style="display: none;"></div>
-
         <form class="box-form" id="personForm">
           <div class="form-row">
-            <input type="text" id="personNameInput" placeholder="Add a person (e.g., Alex, Mom)" required />
-            <select id="personCircleSelect">
-              <option value="Love">Love</option>
-              <option value="Family">Family</option>
-              <option value="Friends">Friends</option>
-              <option value="Work Family">Work Family</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
+            <input type="text" id="personNameInput" placeholder="Person's name" required />
+            <select id="personCircleSelect" data-custom="personCustomCircle"></select>
           </div>
-
           <div class="form-row" id="personCustomCircleRow" style="display: none;">
-            <input type="text" id="personCustomCircleInput" placeholder="" aria-label="Custom circle" />
+            <input type="text" id="personCustomCircle" placeholder="" />
           </div>
-
           <div class="form-row">
-            <select id="personLangSelect">
-              <option value="Words of Affirmation">Love Language: Words of Affirmation</option>
-              <option value="Quality Time">Love Language: Quality Time</option>
-              <option value="Acts of Service">Love Language: Acts of Service</option>
-              <option value="Thoughtful Gifts">Love Language: Thoughtful Gifts</option>
-              <option value="Physical Touch">Love Language: Physical Touch</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
+            <div class="phone-group">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="personPhoneInput" maxlength="10" placeholder="WhatsApp number (optional)" />
+            </div>
+            <select id="personLangSelect" data-custom="personCustomLang"></select>
           </div>
-
           <div class="form-row" id="personCustomLangRow" style="display: none;">
-            <input type="text" id="personCustomLangInput" placeholder="" aria-label="Custom love language" />
+            <input type="text" id="personCustomLang" placeholder="" />
           </div>
-
           <button type="submit" class="primary-btn" style="width: 100%;">Add to Circle 🌱</button>
         </form>
-
-        <div class="section-header">
-          <h2>Your People</h2>
-          <span class="meta-count" id="peopleCount">0 people</span>
-        </div>
-
-        <div class="filter-row" id="circleFilters">
-          <button type="button" class="filter-btn active" data-circle="All">All</button>
-          <button type="button" class="filter-btn" data-circle="Love">Love</button>
-          <button type="button" class="filter-btn" data-circle="Family">Family</button>
-          <button type="button" class="filter-btn" data-circle="Friends">Friends</button>
-          <button type="button" class="filter-btn" data-circle="Work Family">Work Family</button>
-        </div>
-
-        <div class="cards-stack" id="peopleList">
-          <p class="empty-msg">No people in your circles yet. Add someone above!</p>
-        </div>
+        <div class="section-header"><h2>Your People</h2><span class="meta-count" id="peopleCount">0 people</span></div>
+        <div class="filter-row" id="circleFilters"></div>
+        <div class="cards-stack" id="peopleList"></div>
       </section>
 
-      <!-- SCREEN 4: MEMORY JAR -->
+      <!-- TAB 4: MEMORY JAR -->
       <section class="tab-panel" id="jarTab">
         <div class="jar-hero">
           <p>Open a happy moment from your Memory Jar in order.</p>
@@ -985,159 +261,79 @@
             <div id="spotlightContent"></div>
           </div>
         </div>
-
         <form class="box-form" id="memoryForm">
           <div class="form-row">
             <input type="text" id="memoryWhoInput" placeholder="Who was with you?" required />
-            <select id="memoryCircleSelect">
-              <option value="Love">Love</option>
-              <option value="Family">Family</option>
-              <option value="Friends">Friends</option>
-              <option value="Work Family">Work Family</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
+            <select id="memoryCircleSelect" data-custom="memoryCustomCircle"></select>
           </div>
-
           <div class="form-row" id="memoryCustomCircleRow" style="display: none;">
-            <input type="text" id="memoryCustomCircleInput" placeholder="" aria-label="Custom circle" />
+            <input type="text" id="memoryCustomCircle" placeholder="" />
           </div>
-
           <div class="form-row">
-            <select id="memoryTagSelect">
-              <option value="😂 Made Me Laugh">Tag: 😂 Made Me Laugh</option>
-              <option value="🥹 Deeply Grateful">Tag: 🥹 Deeply Grateful</option>
-              <option value="🌟 Proud Moment">Tag: 🌟 Proud Moment</option>
-              <option value="☕ Cozy & Simple">Tag: ☕ Cozy & Simple</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
+            <select id="memoryTagSelect" data-custom="customTagInput"></select>
           </div>
-
-          <div class="form-row" id="customTagRow" style="display: none;">
-            <input type="text" id="customTagInput" placeholder="" aria-label="Custom tag" />
+          <div class="form-row" id="customTagInputRow" style="display: none;">
+            <input type="text" id="customTagInput" placeholder="" />
           </div>
-
-          <textarea id="memoryTextInput" placeholder="Describe the happy moment you want to keep..." required></textarea>
-
+          <textarea id="memoryTextInput" placeholder="Describe the happy moment..." required></textarea>
           <button type="submit" class="primary-btn" style="width: 100%;">Drop into Memory Jar 🫙</button>
         </form>
-
-        <div class="section-header">
-          <h2>Jar Memories</h2>
-          <span class="meta-count" id="memoriesCount">0 memories</span>
-        </div>
-
-        <div class="filter-row" id="memoryFilters">
-          <button type="button" class="filter-btn active" data-circle="All">All</button>
-          <button type="button" class="filter-btn" data-circle="Love">Love</button>
-          <button type="button" class="filter-btn" data-circle="Family">Family</button>
-          <button type="button" class="filter-btn" data-circle="Friends">Friends</button>
-          <button type="button" class="filter-btn" data-circle="Work Family">Work Family</button>
-        </div>
-
-        <div class="cards-stack" id="memoriesList">
-          <p class="empty-msg">Your Memory Jar is empty. Drop in a favorite moment above!</p>
-        </div>
+        <div class="section-header"><h2>Jar Memories</h2><span class="meta-count" id="memoriesCount">0 memories</span></div>
+        <div class="filter-row" id="memoryFilters"></div>
+        <div class="cards-stack" id="memoriesList"></div>
       </section>
 
-      <!-- SCREEN 5: APPRECIATION WALL -->
+      <!-- TAB 5: APPRECIATION WALL + WHATSAPP -->
       <section class="tab-panel" id="wallTab">
         <form class="box-form" id="wallForm">
           <div class="form-row">
             <input type="text" id="wallToInput" placeholder="Shout-out to" required />
             <input type="text" id="wallFromInput" placeholder="From (your name)" required />
           </div>
-
           <div class="form-row">
-            <select id="wallCircleSelect">
-              <option value="Love">Love</option>
-              <option value="Family">Family</option>
-              <option value="Friends">Friends</option>
-              <option value="Work Family">Work Family</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
-            <select id="wallOccasionSelect">
-              <option value="🎉 Shout-Out">Occasion: 🎉 Shout-Out</option>
-              <option value="🎂 Birthday">Occasion: 🎂 Birthday</option>
-              <option value="👋 Farewell">Occasion: 👋 Farewell</option>
-              <option value="🏆 Big Win">Occasion: 🏆 Big Win</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
+            <div class="phone-group">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="wallPhoneInput" maxlength="10" placeholder="WhatsApp number (optional)" />
+            </div>
+            <select id="wallCircleSelect" data-custom="wallCustomCircle"></select>
           </div>
-
           <div class="form-row" id="wallCustomCircleRow" style="display: none;">
-            <input type="text" id="wallCustomCircleInput" placeholder="" aria-label="Custom circle" />
+            <input type="text" id="wallCustomCircle" placeholder="" />
           </div>
-
+          <div class="form-row">
+            <select id="wallOccasionSelect" data-custom="wallCustomOccasion"></select>
+          </div>
           <div class="form-row" id="wallCustomOccasionRow" style="display: none;">
-            <input type="text" id="wallCustomOccasionInput" placeholder="" aria-label="Custom occasion" />
+            <input type="text" id="wallCustomOccasion" placeholder="" />
           </div>
-
           <textarea id="wallMessageInput" placeholder="Write a warm public shout-out..." required></textarea>
-
           <button type="submit" class="primary-btn" style="width: 100%;">Post to Wall 📌</button>
         </form>
-
-        <div class="section-header">
-          <h2>Appreciation Wall</h2>
-          <span class="meta-count" id="wallCount">0 posts</span>
-        </div>
-
-        <div class="filter-row" id="wallFilters">
-          <button type="button" class="filter-btn active" data-occasion="All">All</button>
-          <button type="button" class="filter-btn" data-occasion="🎉 Shout-Out">🎉 Shout-Out</button>
-          <button type="button" class="filter-btn" data-occasion="🎂 Birthday">🎂 Birthday</button>
-          <button type="button" class="filter-btn" data-occasion="👋 Farewell">👋 Farewell</button>
-          <button type="button" class="filter-btn" data-occasion="🏆 Big Win">🏆 Big Win</button>
-        </div>
-
-        <div class="cards-stack" id="wallList">
-          <p class="empty-msg">No wall posts yet. Pin the first shout-out above!</p>
-        </div>
+        <div class="section-header"><h2>Appreciation Wall</h2><span class="meta-count" id="wallCount">0 posts</span></div>
+        <div class="filter-row" id="wallFilters"></div>
+        <div class="cards-stack" id="wallList"></div>
       </section>
 
-      <!-- SCREEN 6: INSIGHTS & MILESTONES -->
+      <!-- TAB 6: INSIGHTS & MILESTONES -->
       <section class="tab-panel" id="insightsTab">
         <div class="kpi-grid" id="insightsKpis"></div>
-
-        <div class="chart-card">
-          <h3>Appreciation by Circle</h3>
-          <div id="circleBreakdownChart"></div>
-        </div>
-
-        <div class="section-header">
-          <h2>Birthdays & Special Dates</h2>
-          <span class="meta-count" id="milestonesCount">0 dates</span>
-        </div>
-
+        <div class="chart-card"><h3>Appreciation by Circle</h3><div id="circleBreakdownChart"></div></div>
+        <div class="section-header"><h2>Birthdays & Special Dates</h2><span class="meta-count" id="milestonesCount">0 dates</span></div>
         <form class="box-form" id="milestoneForm">
           <div class="form-row">
             <input type="text" id="milestonePersonInput" placeholder="Person's name" required />
-            <select id="milestoneTypeSelect">
-              <option value="🎂 Birthday">🎂 Birthday</option>
-              <option value="💍 Anniversary">💍 Anniversary</option>
-              <option value="🎓 Work / Study Milestone">🎓 Work / Study Milestone</option>
-              <option value="custom">Custom (write your own)...</option>
-            </select>
+            <select id="milestoneTypeSelect" data-custom="milestoneCustomType"></select>
           </div>
-
           <div class="form-row" id="milestoneCustomTypeRow" style="display: none;">
-            <input type="text" id="milestoneCustomTypeInput" placeholder="" aria-label="Custom milestone type" />
+            <input type="text" id="milestoneCustomType" placeholder="" />
           </div>
-
-          <div class="form-row">
-            <input type="date" id="milestoneDateInput" required />
-          </div>
-
+          <div class="form-row"><input type="date" id="milestoneDateInput" required /></div>
           <button type="submit" class="primary-btn" style="width: 100%;">Save Reminder 📅</button>
         </form>
-
-        <div class="cards-stack" id="milestonesList">
-          <p class="empty-msg">No upcoming dates saved yet. Add one above!</p>
-        </div>
-
+        <div class="cards-stack" id="milestonesList"></div>
         <div class="export-card">
-          <span>Backup & Analytics Data</span>
-          <div class="export-actions">
+          <span>Backup & Analytics</span>
+          <div>
             <button type="button" class="export-btn" id="exportCsvBtn">CSV</button>
             <button type="button" class="export-btn" id="exportJsonBtn">JSON</button>
           </div>
@@ -1145,1120 +341,373 @@
       </section>
     </main>
 
-    <!-- FIXED BOTTOM APP NAVIGATION BAR -->
-    <nav class="bottom-nav" aria-label="Primary Navigation">
-      <button type="button" class="nav-item active" data-tab="dailyTab">
-        <span class="nav-icon">❤️</span>
-        <span class="nav-label">Daily</span>
-      </button>
-      <button type="button" class="nav-item" data-tab="notesTab">
-        <span class="nav-icon">💌</span>
-        <span class="nav-label">Notes</span>
-      </button>
-      <button type="button" class="nav-item" data-tab="circlesTab">
-        <span class="nav-icon">🌱</span>
-        <span class="nav-label">Circles</span>
-      </button>
-      <button type="button" class="nav-item" data-tab="jarTab">
-        <span class="nav-icon">🫙</span>
-        <span class="nav-label">Jar</span>
-      </button>
-      <button type="button" class="nav-item" data-tab="wallTab">
-        <span class="nav-icon">📌</span>
-        <span class="nav-label">Wall</span>
-      </button>
-      <button type="button" class="nav-item" data-tab="insightsTab">
-        <span class="nav-icon">📊</span>
-        <span class="nav-label">Insights</span>
-      </button>
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-tab="dailyTab"><span class="nav-icon">❤️</span><span class="nav-label">Daily</span></button>
+      <button type="button" class="nav-item" data-tab="notesTab"><span class="nav-icon">💌</span><span class="nav-label">Notes</span></button>
+      <button type="button" class="nav-item" data-tab="circlesTab"><span class="nav-icon">🌱</span><span class="nav-label">Circles</span></button>
+      <button type="button" class="nav-item" data-tab="jarTab"><span class="nav-icon">🫙</span><span class="nav-label">Jar</span></button>
+      <button type="button" class="nav-item" data-tab="wallTab"><span class="nav-icon">📌</span><span class="nav-label">Wall</span></button>
+      <button type="button" class="nav-item" data-tab="insightsTab"><span class="nav-icon">📊</span><span class="nav-label">Insights</span></button>
     </nav>
   </div>
 
   <script>
-    // =========================================
-    // THEME & FLOATING CATS / BOWS ANIMATION
-    // =========================================
-    const THEME_KEY = "ishqk_theme_pref";
-    const themeSymbols = {
-      "": ["🐱", "❤️", "🎀", "🌷", "✨"],
-      "theme-bow-tulip": ["🎀", "🌷", "🐱", "🩷", "🌹"],
-      "theme-dusk-cat": ["🐱", "💜", "🌷", "✨", "🎀"],
-      "theme-butter-chick": ["🐥", "💛", "🌷", "❤️", "✨"]
-    };
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
+    const load = (k, def) => JSON.parse(localStorage.getItem(k)) ?? def;
+    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    const clean10 = (v) => String(v || "").replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "").slice(0, 10);
 
-    function buildFloatingBackground(themeName) {
-      const container = document.getElementById("floatingBg");
-      container.innerHTML = "";
-      const icons = themeSymbols[themeName] || themeSymbols[""];
-
-      for (let i = 0; i < 18; i++) {
-        const span = document.createElement("span");
-        span.className = "floater";
-        span.textContent = icons[i % icons.length];
-        span.style.left = `${(i * 5.6 + 3) % 95}%`;
-        span.style.fontSize = `${16 + (i % 4) * 5}px`;
-        span.style.animationDuration = `${12 + (i % 6) * 2.5}s`;
-        span.style.animationDelay = `${-(i * 1.4)}s`;
-        container.appendChild(span);
+    // =========================================
+    // 1. DIRECT WHATSAPP SENDER (+91 AUTO-ADDED)
+    // =========================================
+    function sendWhatsApp(name, message, saved10) {
+      let digits = clean10(saved10);
+      if (digits.length !== 10) {
+        const input = prompt(`Enter ${name}'s 10-digit WhatsApp number (+91 is added automatically):`, "");
+        if (input === null) return;
+        digits = clean10(input);
       }
+      if (digits.length !== 10) return alert("Please enter a valid 10-digit mobile number.");
+      const text = `Hi ${name} ❤️\n\n${message}\n— Sent via IshQk`;
+      window.open(`https://wa.me/91${digits}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     }
 
-    function applyTheme(themeName) {
-      document.body.className = themeName;
-      localStorage.setItem(THEME_KEY, themeName);
-      buildFloatingBackground(themeName);
+    // =========================================
+    // 2. THEME, NAV & SHARED DROPDOWN HELPERS
+    // =========================================
+    const iconsMap = { "": ["🐱","❤️","🎀","🌷","✨"], "theme-bow-tulip": ["🎀","🌷","🐱","🩷","🌹"], "theme-dusk-cat": ["🐱","💜","🌷","✨","🎀"], "theme-butter-chick": ["🐥","💛","🌷","❤️","✨"] };
+    function applyTheme(t) {
+      document.body.className = t;
+      localStorage.setItem("ishqk_theme", t);
+      const icons = iconsMap[t] || iconsMap[""];
+      $("floatingBg").innerHTML = Array.from({ length: 16 }, (_, i) =>
+        `<span class="floater" style="left:${(i*6+3)%95}%;font-size:${16+(i%4)*5}px;animation-duration:${12+(i%6)*2.5}s;animation-delay:${-(i*1.4)}s">${icons[i%icons.length]}</span>`
+      ).join("");
     }
+    document.querySelectorAll(".theme-dot").forEach((d) => d.addEventListener("click", () => applyTheme(d.dataset.theme)));
+    applyTheme(localStorage.getItem("ishqk_theme") || "");
 
-    document.querySelectorAll(".theme-dot").forEach((dot) => {
-      dot.addEventListener("click", () => applyTheme(dot.dataset.theme));
-    });
+    document.querySelectorAll(".nav-item").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-item, .tab-panel").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      $(btn.dataset.tab).classList.add("active");
+      $("appBody").scrollTop = 0;
+    }));
 
-    applyTheme(localStorage.getItem(THEME_KEY) || "");
+    const CIRCLES = ["Love", "Family", "Friends", "Work Family"];
+    const LANGS = ["Words of Affirmation", "Quality Time", "Acts of Service", "Thoughtful Gifts", "Physical Touch"];
+    const TAGS = ["😂 Made Me Laugh", "🥹 Deeply Grateful", "🌟 Proud Moment", "☕ Cozy & Simple"];
+    const OCCASIONS = ["🎉 Shout-Out", "🎂 Birthday", "👋 Farewell", "🏆 Big Win"];
+    const MILESTONE_TYPES = ["🎂 Birthday", "💍 Anniversary", "🎓 Work / Study Milestone"];
 
-    // =========================================
-    // BOTTOM NAVIGATION SCREEN SWITCHING
-    // =========================================
-    document.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-        document.getElementById("appBody").scrollTop = 0;
+    function populateSelect(sel, items, prefix = "") {
+      sel.innerHTML = items.map((v) => `<option value="${v}">${prefix}${v}</option>`).join("") +
+        `<option value="custom">Custom (write your own)...</option>`;
+    }
+    populateSelect($("circleSelect"), CIRCLES);
+    populateSelect($("personCircleSelect"), CIRCLES);
+    populateSelect($("memoryCircleSelect"), CIRCLES);
+    populateSelect($("wallCircleSelect"), CIRCLES);
+    populateSelect($("personLangSelect"), LANGS, "Love Language: ");
+    populateSelect($("memoryTagSelect"), TAGS, "Tag: ");
+    populateSelect($("wallOccasionSelect"), OCCASIONS, "Occasion: ");
+    populateSelect($("milestoneTypeSelect"), MILESTONE_TYPES);
+
+    document.querySelectorAll("select[data-custom]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const row = $(sel.dataset.custom + "Row");
+        const inp = $(sel.dataset.custom);
+        row.style.display = sel.value === "custom" ? "flex" : "none";
+        if (sel.value === "custom") inp.focus(); else inp.value = "";
       });
     });
+    const getVal = (sel, inpId, fb) => sel.value === "custom" ? ($(inpId).value.trim() || fb) : sel.value;
+    const resetSel = (sel, def) => { sel.value = def; sel.dispatchEvent(new Event("change")); };
 
-    function bindCustomDropdown(selectEl, rowEl, inputEl) {
-      function update() {
-        if (selectEl.value === "custom") {
-          rowEl.style.display = "flex";
-          inputEl.focus();
-        } else {
-          rowEl.style.display = "none";
-          inputEl.value = "";
-        }
-      }
-      selectEl.addEventListener("change", update);
-      return update;
-    }
-
-    function resolveDropdownValue(selectEl, inputEl, fallbackValue) {
-      if (selectEl.value === "custom") {
-        const typed = inputEl.value.trim();
-        return typed || fallbackValue;
-      }
-      return selectEl.value;
+    function renderFilterBar(el, items, active, onPick) {
+      el.innerHTML = ["All", ...items].map((v) =>
+        `<button type="button" class="filter-btn ${active === v ? "active" : ""}" data-v="${esc(v)}">${esc(v)}</button>`
+      ).join("");
+      el.querySelectorAll(".filter-btn").forEach((b) => b.addEventListener("click", () => onPick(b.dataset.v)));
     }
 
     // =========================================
-    // STAGE 1: DAILY KINDNESS & STREAK
+    // 3. APP DATA & RENDERING (STAGES 1–6)
     // =========================================
-    const kindnessActs = [
-      "Send a voice note to a friend just to say you appreciate them.",
-      "Thank a colleague or teammate who helped you out recently.",
+    const ACTS = [
+      "Send a voice note to someone just to say you appreciate them.",
+      "Thank a teammate or friend who helped you out recently.",
       "Call a family member you haven't spoken to in a while.",
       "Give someone a genuine, specific compliment today.",
-      "Share a happy memory with a person who was part of it.",
-      "Ask a friend or coworker how their week is really going—and listen.",
-      "Write a quick 'thinking of you' text to someone going through a busy week.",
-      "Bring or share a small snack, tea, or treat with someone around you.",
-      "Leave a kind review or thank-you message for someone whose work you admire.",
-      "Tell a family member one thing you admire about them.",
-      "Check in on a friend who has been quiet lately.",
-      "Celebrate someone else's small win today."
+      "Share a happy memory with the person who was part of it.",
+      "Write a quick 'thinking of you' message to someone having a busy week."
     ];
+    const todayKey = () => new Date().toISOString().slice(0, 10);
 
-    function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    }
+    let progress = load("ishqk_s1", { dates: [] });
+    let notes = load("ishqk_s2", []);
+    let people = load("ishqk_s3", []);
+    let memories = load("ishqk_s4", []);
+    let memIdx = Number(localStorage.getItem("ishqk_s4_idx") ?? -1);
+    let wall = load("ishqk_s5", []);
+    let milestones = load("ishqk_s6", []);
+    let fCircle = "All", fMem = "All", fWall = "All";
 
-    function getYesterdayKey() {
-      const y = new Date();
-      y.setDate(y.getDate() - 1);
-      return `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, "0")}-${String(y.getDate()).padStart(2, "0")}`;
-    }
-
-    function formatDisplayDate() {
-      return new Date().toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric"
-      });
-    }
-
-    function getTodaysAct() {
-      const daysSinceEpoch = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-      return kindnessActs[daysSinceEpoch % kindnessActs.length];
-    }
-
-    const STAGE1_KEY = "ishqk_stage1_data";
-    let progress = JSON.parse(localStorage.getItem(STAGE1_KEY)) || { completedDates: [], streak: 0 };
-    const heartEmojis = ["❤️", "🩷", "🧡", "💛", "💖", "🌷", "🌸"];
-
-    function saveStage1() {
-      localStorage.setItem(STAGE1_KEY, JSON.stringify(progress));
-    }
-
-    function calculateStreak(dates) {
-      if (dates.length === 0) return 0;
-      const sorted = [...dates].sort();
-      const today = getTodayKey();
-      const yesterday = getYesterdayKey();
-      const last = sorted[sorted.length - 1];
-      if (last !== today && last !== yesterday) return 0;
-
-      let streak = 1;
-      for (let i = sorted.length - 1; i > 0; i--) {
-        const diff = Math.round((new Date(sorted[i]) - new Date(sorted[i - 1])) / (1000 * 60 * 60 * 24));
-        if (diff === 1) streak++;
-        else break;
+    function calcStreak(dates) {
+      if (!dates.length) return 0;
+      const s = [...dates].sort(), t = todayKey();
+      const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      if (s[s.length - 1] !== t && s[s.length - 1] !== y) return 0;
+      let k = 1;
+      for (let i = s.length - 1; i > 0; i--) {
+        if (Math.round((new Date(s[i]) - new Date(s[i - 1])) / 86400000) === 1) k++; else break;
       }
-      return streak;
+      return k;
     }
 
-    function renderStage1() {
-      const today = getTodayKey();
-      const isDone = progress.completedDates.includes(today);
-
-      document.getElementById("todayDate").textContent = formatDisplayDate();
-      document.getElementById("kindnessText").textContent = getTodaysAct();
-
-      const doneBtn = document.getElementById("doneBtn");
-      const undoBtn = document.getElementById("undoBtn");
-
-      doneBtn.textContent = isDone ? "Completed Today ✓" : "I did it ❤️";
-      doneBtn.disabled = isDone;
-      undoBtn.style.display = isDone ? "inline-block" : "none";
-
-      progress.streak = calculateStreak(progress.completedDates);
-      document.getElementById("streakCount").textContent = progress.streak;
-      document.getElementById("heartCount").textContent = progress.completedDates.length;
-
-      const garden = document.getElementById("heartGarden");
-      garden.innerHTML = "";
-      if (progress.completedDates.length === 0) {
-        garden.innerHTML = '<span class="empty-msg">Complete today\'s act to plant your first heart 🌱</span>';
-      } else {
-        progress.completedDates.forEach((_, idx) => {
-          const span = document.createElement("span");
-          span.textContent = heartEmojis[idx % heartEmojis.length];
-          garden.appendChild(span);
-        });
-      }
+    function renderDaily() {
+      const t = todayKey(), done = progress.dates.includes(t);
+      $("todayDate").textContent = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      $("kindnessText").textContent = ACTS[Math.floor(Date.now() / 86400000) % ACTS.length];
+      $("doneBtn").textContent = done ? "Completed Today ✓" : "I did it ❤️";
+      $("doneBtn").disabled = done;
+      $("undoBtn").style.display = done ? "inline-block" : "none";
+      $("streakCount").textContent = calcStreak(progress.dates);
+      $("heartCount").textContent = progress.dates.length;
+      const hearts = ["❤️","🩷","🧡","💛","💖","🌷","🌸"];
+      $("heartGarden").innerHTML = progress.dates.length
+        ? progress.dates.map((_, i) => `<span>${hearts[i % hearts.length]}</span>`).join("")
+        : '<span class="empty-msg">Complete today\'s act to plant your first heart 🌱</span>';
     }
+    $("doneBtn").addEventListener("click", () => { if (!progress.dates.includes(todayKey())) { progress.dates.push(todayKey()); save("ishqk_s1", progress); renderAll(); } });
+    $("undoBtn").addEventListener("click", () => { progress.dates = progress.dates.filter((d) => d !== todayKey()); save("ishqk_s1", progress); renderAll(); });
 
-    document.getElementById("doneBtn").addEventListener("click", () => {
-      const today = getTodayKey();
-      if (!progress.completedDates.includes(today)) {
-        progress.completedDates.push(today);
-        saveStage1();
-        renderStage1();
-        renderInsights();
-      }
-    });
-
-    document.getElementById("undoBtn").addEventListener("click", () => {
-      const today = getTodayKey();
-      progress.completedDates = progress.completedDates.filter((d) => d !== today);
-      saveStage1();
-      renderStage1();
-      renderInsights();
-    });
-
-    // =========================================
-    // STAGE 3 & 6: PEOPLE TABLE + LOVE LANGUAGES
-    // =========================================
-    const PEOPLE_KEY = "ishqk_stage3_people";
-    let people = JSON.parse(localStorage.getItem(PEOPLE_KEY)) || [];
-    let activeCircleFilter = "All";
-
-    const loveLanguageTips = {
-      "Words of Affirmation": "Tip: Send an unexpected text praising something specific they did recently.",
-      "Quality Time": "Tip: Put phones away and share an unhurried tea, walk, or catch-up call.",
-      "Acts of Service": "Tip: Take one small errand or task off their plate this week.",
-      "Thoughtful Gifts": "Tip: Pick up their favorite snack or a small book that reminded you of them.",
-      "Physical Touch": "Tip: Greet them with a warm hug or sit close while catching up."
-    };
-
-    const personCircleSelect = document.getElementById("personCircleSelect");
-    const personCustomCircleRow = document.getElementById("personCustomCircleRow");
-    const personCustomCircleInput = document.getElementById("personCustomCircleInput");
-    const togglePersonCustomCircle = bindCustomDropdown(
-      personCircleSelect,
-      personCustomCircleRow,
-      personCustomCircleInput
-    );
-
-    const personLangSelect = document.getElementById("personLangSelect");
-    const personCustomLangRow = document.getElementById("personCustomLangRow");
-    const personCustomLangInput = document.getElementById("personCustomLangInput");
-    const togglePersonCustomLang = bindCustomDropdown(
-      personLangSelect,
-      personCustomLangRow,
-      personCustomLangInput
-    );
-
-    function savePeople() {
-      localStorage.setItem(PEOPLE_KEY, JSON.stringify(people));
-    }
-
-    document.getElementById("personForm").addEventListener("submit", (e) => {
+    // CIRCLES
+    $("personForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("personNameInput").value.trim();
-      const circle = resolveDropdownValue(personCircleSelect, personCustomCircleInput, "Custom Circle");
-      const loveLanguage = resolveDropdownValue(personLangSelect, personCustomLangInput, "Custom Preference");
-      if (!name) return;
-
-      const newPerson = {
-        id: Date.now(),
-        name: name,
-        circle: circle,
-        loveLanguage: loveLanguage,
-        addedDate: getTodayKey()
-      };
-
-      people.push(newPerson);
-      savePeople();
-      document.getElementById("personNameInput").value = "";
-      personCircleSelect.value = "Love";
-      personLangSelect.value = "Words of Affirmation";
-      togglePersonCustomCircle();
-      togglePersonCustomLang();
+      people.push({
+        id: Date.now(), name: $("personNameInput").value.trim(), phone: clean10($("personPhoneInput").value),
+        circle: getVal($("personCircleSelect"), "personCustomCircle", "Custom"),
+        lang: getVal($("personLangSelect"), "personCustomLang", "Custom"), added: todayKey()
+      });
+      save("ishqk_s3", people);
+      $("personNameInput").value = ""; $("personPhoneInput").value = "";
+      resetSel($("personCircleSelect"), "Love"); resetSel($("personLangSelect"), "Words of Affirmation");
       renderAll();
     });
 
-    function deletePerson(id) {
-      people = people.filter((p) => p.id !== id);
-      savePeople();
-      renderAll();
-    }
+    function renderCircles() {
+      $("personSelect").innerHTML = '<option value="">-- Choose from Circles --</option>' +
+        people.map((p) => `<option value="${p.id}">${esc(p.name)} (${esc(p.circle)})</option>`).join("") +
+        '<option value="custom">Custom (write your own)...</option>';
 
-    document.querySelectorAll("#circleFilters .filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#circleFilters .filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCircleFilter = btn.dataset.circle;
-        renderPeople();
-      });
-    });
-
-    function daysSince(dateStr) {
-      const start = new Date(`${dateStr}T00:00:00`);
-      const now = new Date(`${getTodayKey()}T00:00:00`);
-      return Math.max(0, Math.round((now - start) / (1000 * 60 * 60 * 24)));
-    }
-
-    function getPersonStats(personId) {
-      const linkedNotes = notes.filter((n) => n.personId === personId);
-      const count = linkedNotes.length;
-      const lastDate = linkedNotes.length > 0 ? linkedNotes[0].date : null;
-      return { count, lastDate };
-    }
-
-    function renderPeopleDropdown() {
-      const select = document.getElementById("personSelect");
-      select.innerHTML = '<option value="">-- Choose from Circles --</option>';
-
-      people.forEach((p) => {
-        const opt = document.createElement("option");
-        opt.value = p.id;
-        opt.textContent = `${p.name} (${p.circle})`;
-        select.appendChild(opt);
-      });
-
-      const customOpt = document.createElement("option");
-      customOpt.value = "custom";
-      customOpt.textContent = "Custom (write your own)...";
-      select.appendChild(customOpt);
-    }
-
-    document.getElementById("personSelect").addEventListener("change", (e) => {
-      const val = e.target.value;
-      if (val === "custom") {
-        const recipientBox = document.getElementById("recipientInput");
-        recipientBox.value = "";
-        recipientBox.focus();
-        return;
-      }
-      const selectedId = Number(val);
-      const person = people.find((p) => p.id === selectedId);
-      if (person) {
-        document.getElementById("recipientInput").value = person.name;
-        const circleSelect = document.getElementById("circleSelect");
-        const hasOption = Array.from(circleSelect.options).some((o) => o.value === person.circle);
-        if (hasOption) {
-          circleSelect.value = person.circle;
-          toggleNoteCustomCircle();
-        } else {
-          circleSelect.value = "custom";
-          toggleNoteCustomCircle();
-          document.getElementById("noteCustomCircleInput").value = person.circle;
-        }
-      }
-    });
-
-    function renderNudges() {
-      const banner = document.getElementById("nudgeBanner");
-      if (people.length === 0) {
-        banner.style.display = "none";
-        return;
-      }
-
-      const candidates = people
-        .map((p) => {
-          const stats = getPersonStats(p.id);
-          const daysAgo = stats.lastDate ? daysSince(stats.lastDate) : daysSince(p.addedDate) + 5;
-          return { person: p, stats, daysAgo };
-        })
-        .filter((item) => item.stats.count === 0 || item.daysAgo >= 5)
-        .sort((a, b) => b.daysAgo - a.daysAgo);
-
-      if (candidates.length === 0) {
-        banner.style.display = "none";
-        return;
-      }
-
-      const top = candidates[0];
-      if (top.stats.count === 0) {
-        banner.innerHTML = `💛 <strong>Gentle Nudge:</strong> You haven't sent an IshQk note to <strong>${escapeHTML(top.person.name)}</strong> (${escapeHTML(top.person.circle)}) yet.`;
-      } else {
-        banner.innerHTML = `💛 <strong>Gentle Nudge:</strong> It's been <strong>${top.daysAgo} days</strong> since your last note to <strong>${escapeHTML(top.person.name)}</strong>.`;
-      }
-      banner.style.display = "block";
-    }
-
-    function renderPeople() {
-      const list = document.getElementById("peopleList");
-      const countLabel = document.getElementById("peopleCount");
-
-      const filtered = activeCircleFilter === "All"
-        ? people
-        : people.filter((p) => p.circle === activeCircleFilter);
-
-      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "person" : "people"}`;
-      list.innerHTML = "";
-
-      if (filtered.length === 0) {
-        list.innerHTML = '<p class="empty-msg">No people match this view yet.</p>';
-        return;
-      }
-
-      filtered.forEach((p) => {
-        const stats = getPersonStats(p.id);
-        const lastText = stats.lastDate ? `Last note: ${stats.lastDate}` : "No notes yet";
-        const lang = p.loveLanguage || "Words of Affirmation";
-        const tip = loveLanguageTips[lang] || `Tip: Show appreciation in ways that match "${lang}".`;
-
-        const card = document.createElement("div");
-        card.className = "person-card";
-        card.innerHTML = `
+      renderFilterBar($("circleFilters"), CIRCLES, fCircle, (v) => { fCircle = v; renderCircles(); });
+      const list = fCircle === "All" ? people : people.filter((p) => p.circle === fCircle);
+      $("peopleCount").textContent = `${list.length} people`;
+      $("peopleList").innerHTML = list.length ? list.map((p) => {
+        const cnt = notes.filter((n) => n.personId === p.id).length;
+        return `<div class="item-card">
           <div class="card-top">
-            <div>
-              <span class="card-title">${escapeHTML(p.name)}</span>
-              <span class="circle-tag">${escapeHTML(p.circle)}</span>
-              <span class="mood-tag">${escapeHTML(lang)}</span>
-            </div>
-            <span class="meta-count">${stats.count} ${stats.count === 1 ? "note" : "notes"}</span>
+            <div><span class="card-title">${esc(p.name)}</span><span class="tag">${esc(p.circle)}</span><span class="tag alt">${esc(p.lang)}</span></div>
+            <span class="meta-count">${cnt} notes</span>
           </div>
-          <div class="tip-box">${escapeHTML(tip)}</div>
-          <div class="card-footer" style="margin-top: 8px;">
-            <span>${lastText}</span>
-            <button class="delete-btn" data-id="${p.id}">Remove</button>
+          <div class="card-footer">
+            <span>${p.phone ? "+91 " + esc(p.phone) : "No WhatsApp saved"}</span>
+            <button class="delete-btn" onclick="delItem('people',${p.id})">Remove</button>
           </div>
-        `;
-        list.appendChild(card);
-      });
-
-      list.querySelectorAll(".delete-btn").forEach((btn) => {
-        btn.addEventListener("click", () => deletePerson(Number(btn.dataset.id)));
-      });
+        </div>`;
+      }).join("") : '<p class="empty-msg">No people in this view yet.</p>';
     }
 
-    // =========================================
-    // STAGE 2: ISHQK NOTES
-    // =========================================
-    const NOTES_KEY = "ishqk_stage2_notes";
-    let notes = JSON.parse(localStorage.getItem(NOTES_KEY)) || [];
-
-    const noteCircleSelect = document.getElementById("circleSelect");
-    const noteCustomCircleRow = document.getElementById("noteCustomCircleRow");
-    const noteCustomCircleInput = document.getElementById("noteCustomCircleInput");
-    const toggleNoteCustomCircle = bindCustomDropdown(
-      noteCircleSelect,
-      noteCustomCircleRow,
-      noteCustomCircleInput
-    );
-
-    function saveNotes() {
-      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
-    }
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const box = document.getElementById("messageInput");
-        box.value = chip.dataset.text;
-        box.focus();
-      });
+    $("personSelect").addEventListener("change", (e) => {
+      if (e.target.value === "custom") { $("recipientInput").value = ""; $("recipientInput").focus(); return; }
+      const p = people.find((x) => x.id === Number(e.target.value));
+      if (p) {
+        $("recipientInput").value = p.name;
+        if (p.phone) $("recipientPhoneInput").value = p.phone;
+      }
     });
 
-    document.getElementById("noteForm").addEventListener("submit", (e) => {
+    // NOTES
+    document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { $("messageInput").value = c.dataset.text; $("messageInput").focus(); }));
+    $("noteForm").addEventListener("submit", (e) => {
       e.preventDefault();
-
-      const selectedPersonVal = document.getElementById("personSelect").value;
-      const selectedPersonId =
-        selectedPersonVal && selectedPersonVal !== "custom" ? Number(selectedPersonVal) : null;
-      const recipient = document.getElementById("recipientInput").value.trim();
-      const circle = resolveDropdownValue(noteCircleSelect, noteCustomCircleInput, "Custom Circle");
-      const message = document.getElementById("messageInput").value.trim();
-
-      if (!recipient || !message) return;
-
-      const newNote = {
-        id: Date.now(),
-        personId: selectedPersonId,
-        recipient: recipient,
-        circle: circle,
-        message: message,
-        date: getTodayKey()
-      };
-
-      notes.unshift(newNote);
-      saveNotes();
-
-      document.getElementById("recipientInput").value = "";
-      document.getElementById("messageInput").value = "";
-      document.getElementById("personSelect").value = "";
-      noteCircleSelect.value = "Love";
-      toggleNoteCustomCircle();
+      const pid = $("personSelect").value;
+      notes.unshift({
+        id: Date.now(), personId: pid && pid !== "custom" ? Number(pid) : null,
+        recipient: $("recipientInput").value.trim(), phone: clean10($("recipientPhoneInput").value),
+        circle: getVal($("circleSelect"), "noteCustomCircle", "Custom"),
+        message: $("messageInput").value.trim(), date: todayKey()
+      });
+      save("ishqk_s2", notes);
+      $("recipientInput").value = ""; $("recipientPhoneInput").value = ""; $("messageInput").value = ""; $("personSelect").value = "";
+      resetSel($("circleSelect"), "Love");
       renderAll();
     });
-
-    function deleteNote(id) {
-      notes = notes.filter((note) => note.id !== id);
-      saveNotes();
-      renderAll();
-    }
 
     function renderNotes() {
-      const list = document.getElementById("notesList");
-      const countLabel = document.getElementById("notesCount");
-
-      countLabel.textContent = `${notes.length} ${notes.length === 1 ? "note" : "notes"}`;
-      list.innerHTML = "";
-
-      if (notes.length === 0) {
-        list.innerHTML = '<p class="empty-msg">No notes yet. Write your first appreciation note above!</p>';
-        return;
-      }
-
-      notes.forEach((note) => {
-        const card = document.createElement("div");
-        card.className = "note-card";
-
-        card.innerHTML = `
-          <div class="card-top">
-            <div>
-              <span class="card-title">To: ${escapeHTML(note.recipient)}</span>
-              <span class="circle-tag">${escapeHTML(note.circle)}</span>
+      $("notesCount").textContent = `${notes.length} notes`;
+      $("notesList").innerHTML = notes.length ? notes.map((n) => `
+        <div class="item-card">
+          <div class="card-top"><div><span class="card-title">To: ${esc(n.recipient)}</span><span class="tag">${esc(n.circle)}</span></div></div>
+          <div class="note-body">${esc(n.message)}</div>
+          <div class="card-footer">
+            <span>${n.date}${n.phone ? " • +91 " + esc(n.phone) : ""}</span>
+            <div class="card-actions">
+              <button type="button" class="whatsapp-btn" onclick="waNote(${n.id})">WhatsApp 💬</button>
+              <button type="button" class="delete-btn" onclick="delItem('notes',${n.id})">Delete</button>
             </div>
           </div>
-          <div class="note-body">${escapeHTML(note.message)}</div>
-          <div class="card-footer">
-            <span>${note.date}</span>
-            <button class="delete-btn" data-id="${note.id}">Delete</button>
-          </div>
-        `;
-
-        list.appendChild(card);
-      });
-
-      list.querySelectorAll(".delete-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          deleteNote(Number(btn.dataset.id));
-        });
-      });
+        </div>`).join("") : '<p class="empty-msg">No notes yet. Write one above!</p>';
     }
+    window.waNote = (id) => { const n = notes.find((x) => x.id === id); if (n) sendWhatsApp(n.recipient, n.message, n.phone); };
 
-    // =========================================
-    // STAGE 4: MEMORY JAR (SEQUENTIAL ORDER)
-    // =========================================
-    const MEMORIES_KEY = "ishqk_stage4_memories";
-    const MEMORY_INDEX_KEY = "ishqk_stage4_current_index";
-    let memories = JSON.parse(localStorage.getItem(MEMORIES_KEY)) || [];
-    let currentMemoryIndex = Number(localStorage.getItem(MEMORY_INDEX_KEY));
-    if (Number.isNaN(currentMemoryIndex)) currentMemoryIndex = -1;
-    let activeMemoryFilter = "All";
-
-    const memoryCircleSelect = document.getElementById("memoryCircleSelect");
-    const memoryCustomCircleRow = document.getElementById("memoryCustomCircleRow");
-    const memoryCustomCircleInput = document.getElementById("memoryCustomCircleInput");
-    const toggleMemoryCustomCircle = bindCustomDropdown(
-      memoryCircleSelect,
-      memoryCustomCircleRow,
-      memoryCustomCircleInput
-    );
-
-    const memoryTagSelect = document.getElementById("memoryTagSelect");
-    const customTagRow = document.getElementById("customTagRow");
-    const customTagInput = document.getElementById("customTagInput");
-    const toggleCustomTagInput = bindCustomDropdown(
-      memoryTagSelect,
-      customTagRow,
-      customTagInput
-    );
-
-    function saveMemories() {
-      localStorage.setItem(MEMORIES_KEY, JSON.stringify(memories));
-    }
-
-    function saveMemoryIndex() {
-      localStorage.setItem(MEMORY_INDEX_KEY, String(currentMemoryIndex));
-    }
-
-    document.getElementById("memoryForm").addEventListener("submit", (e) => {
+    // MEMORY JAR (SEQUENTIAL)
+    $("memoryForm").addEventListener("submit", (e) => {
       e.preventDefault();
-
-      const who = document.getElementById("memoryWhoInput").value.trim();
-      const circle = resolveDropdownValue(memoryCircleSelect, memoryCustomCircleInput, "Custom Circle");
-      const tag = resolveDropdownValue(memoryTagSelect, customTagInput, "Custom Tag");
-      const text = document.getElementById("memoryTextInput").value.trim();
-
-      if (!who || !text) return;
-
-      const newMemory = {
-        id: Date.now(),
-        who: who,
-        circle: circle,
-        tag: tag,
-        text: text,
-        date: getTodayKey()
-      };
-
-      memories.unshift(newMemory);
-      saveMemories();
-
-      document.getElementById("memoryWhoInput").value = "";
-      document.getElementById("memoryTextInput").value = "";
-      memoryCircleSelect.value = "Love";
-      memoryTagSelect.value = "😂 Made Me Laugh";
-      toggleMemoryCustomCircle();
-      toggleCustomTagInput();
-      renderAll();
-    });
-
-    function deleteMemory(id) {
-      memories = memories.filter((m) => m.id !== id);
-      saveMemories();
-      if (memories.length === 0) {
-        currentMemoryIndex = -1;
-        document.getElementById("spotlightBox").style.display = "none";
-      } else if (currentMemoryIndex >= memories.length) {
-        currentMemoryIndex = 0;
-      }
-      saveMemoryIndex();
-      renderAll();
-    }
-
-    document.querySelectorAll("#memoryFilters .filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#memoryFilters .filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeMemoryFilter = btn.dataset.circle;
-        renderMemories();
+      memories.unshift({
+        id: Date.now(), who: $("memoryWhoInput").value.trim(),
+        circle: getVal($("memoryCircleSelect"), "memoryCustomCircle", "Custom"),
+        tag: getVal($("memoryTagSelect"), "customTagInput", "Custom"),
+        text: $("memoryTextInput").value.trim(), date: todayKey()
       });
+      save("ishqk_s4", memories);
+      $("memoryWhoInput").value = ""; $("memoryTextInput").value = "";
+      resetSel($("memoryCircleSelect"), "Love"); resetSel($("memoryTagSelect"), "😂 Made Me Laugh");
+      renderAll();
     });
 
-    document.getElementById("pullMemoryBtn").addEventListener("click", () => {
-      const box = document.getElementById("spotlightBox");
-      const label = document.getElementById("spotlightLabel");
-      const content = document.getElementById("spotlightContent");
-
-      if (memories.length === 0) {
-        label.textContent = "✨ Memory Spotlight";
-        content.innerHTML = '<span class="empty-msg">Your jar is empty! Add a happy memory below first 🫙</span>';
-        box.style.display = "block";
-        return;
-      }
-
-      currentMemoryIndex = (currentMemoryIndex + 1) % memories.length;
-      saveMemoryIndex();
-      const picked = memories[currentMemoryIndex];
-
-      label.textContent = `✨ Memory #${currentMemoryIndex + 1} of ${memories.length}`;
-      content.innerHTML = `
-        <div class="card-top">
-          <div>
-            <span class="card-title">With: ${escapeHTML(picked.who)}</span>
-            <span class="circle-tag">${escapeHTML(picked.circle)}</span>
-            <span class="mood-tag">${escapeHTML(picked.tag)}</span>
-          </div>
-        </div>
-        <div class="note-body" style="margin-top: 6px;">${escapeHTML(picked.text)}</div>
-        <div class="card-footer"><span>Saved on ${picked.date}</span></div>
-      `;
-      box.style.display = "block";
+    $("pullMemoryBtn").addEventListener("click", () => {
+      $("spotlightBox").style.display = "block";
+      if (!memories.length) { $("spotlightContent").innerHTML = '<span class="empty-msg">Your jar is empty!</span>'; return; }
+      memIdx = (memIdx + 1) % memories.length;
+      localStorage.setItem("ishqk_s4_idx", String(memIdx));
+      const m = memories[memIdx];
+      $("spotlightLabel").textContent = `✨ Memory #${memIdx + 1} of ${memories.length}`;
+      $("spotlightContent").innerHTML = `<strong>With: ${esc(m.who)}</strong> <span class="tag">${esc(m.circle)}</span> <span class="tag alt">${esc(m.tag)}</span><div class="note-body" style="margin-top:6px">${esc(m.text)}</div>`;
     });
 
     function renderMemories() {
-      const list = document.getElementById("memoriesList");
-      const countLabel = document.getElementById("memoriesCount");
-
-      const filtered = activeMemoryFilter === "All"
-        ? memories
-        : memories.filter((m) => m.circle === activeMemoryFilter);
-
-      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "memory" : "memories"}`;
-      list.innerHTML = "";
-
-      if (filtered.length === 0) {
-        list.innerHTML = '<p class="empty-msg">No memories in this view yet. Drop in a favorite moment above!</p>';
-        return;
-      }
-
-      filtered.forEach((mem) => {
-        const card = document.createElement("div");
-        card.className = "memory-card";
-
-        card.innerHTML = `
-          <div class="card-top">
-            <div>
-              <span class="card-title">With: ${escapeHTML(mem.who)}</span>
-              <span class="circle-tag">${escapeHTML(mem.circle)}</span>
-              <span class="mood-tag">${escapeHTML(mem.tag)}</span>
-            </div>
-          </div>
-          <div class="note-body">${escapeHTML(mem.text)}</div>
-          <div class="card-footer">
-            <span>${mem.date}</span>
-            <button class="delete-btn" data-id="${mem.id}">Delete</button>
-          </div>
-        `;
-
-        list.appendChild(card);
-      });
-
-      list.querySelectorAll(".delete-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          deleteMemory(Number(btn.dataset.id));
-        });
-      });
+      renderFilterBar($("memoryFilters"), CIRCLES, fMem, (v) => { fMem = v; renderMemories(); });
+      const list = fMem === "All" ? memories : memories.filter((m) => m.circle === fMem);
+      $("memoriesCount").textContent = `${list.length} memories`;
+      $("memoriesList").innerHTML = list.length ? list.map((m) => `
+        <div class="item-card">
+          <div class="card-top"><div><span class="card-title">With: ${esc(m.who)}</span><span class="tag">${esc(m.circle)}</span><span class="tag alt">${esc(m.tag)}</span></div></div>
+          <div class="note-body">${esc(m.text)}</div>
+          <div class="card-footer"><span>${m.date}</span><button class="delete-btn" onclick="delItem('memories',${m.id})">Delete</button></div>
+        </div>`).join("") : '<p class="empty-msg">No memories here yet.</p>';
     }
 
-    // =========================================
-    // STAGE 5: APPRECIATION WALL
-    // =========================================
-    const WALL_KEY = "ishqk_stage5_wall_posts";
-    let wallPosts = JSON.parse(localStorage.getItem(WALL_KEY)) || [];
-    let activeWallFilter = "All";
-
-    const wallCircleSelect = document.getElementById("wallCircleSelect");
-    const wallCustomCircleRow = document.getElementById("wallCustomCircleRow");
-    const wallCustomCircleInput = document.getElementById("wallCustomCircleInput");
-    const toggleWallCustomCircle = bindCustomDropdown(
-      wallCircleSelect,
-      wallCustomCircleRow,
-      wallCustomCircleInput
-    );
-
-    const wallOccasionSelect = document.getElementById("wallOccasionSelect");
-    const wallCustomOccasionRow = document.getElementById("wallCustomOccasionRow");
-    const wallCustomOccasionInput = document.getElementById("wallCustomOccasionInput");
-    const toggleWallCustomOccasion = bindCustomDropdown(
-      wallOccasionSelect,
-      wallCustomOccasionRow,
-      wallCustomOccasionInput
-    );
-
-    function saveWallPosts() {
-      localStorage.setItem(WALL_KEY, JSON.stringify(wallPosts));
-    }
-
-    document.getElementById("wallForm").addEventListener("submit", (e) => {
+    // WALL + WHATSAPP
+    $("wallForm").addEventListener("submit", (e) => {
       e.preventDefault();
-
-      const to = document.getElementById("wallToInput").value.trim();
-      const from = document.getElementById("wallFromInput").value.trim();
-      const circle = resolveDropdownValue(wallCircleSelect, wallCustomCircleInput, "Custom Circle");
-      const occasion = resolveDropdownValue(wallOccasionSelect, wallCustomOccasionInput, "Custom Occasion");
-      const message = document.getElementById("wallMessageInput").value.trim();
-
-      if (!to || !from || !message) return;
-
-      const newPost = {
-        id: Date.now(),
-        to: to,
-        from: from,
-        circle: circle,
-        occasion: occasion,
-        message: message,
-        date: getTodayKey(),
-        reactions: {
-          heart: 0,
-          clap: 0,
-          star: 0
-        }
-      };
-
-      wallPosts.unshift(newPost);
-      saveWallPosts();
-
-      document.getElementById("wallToInput").value = "";
-      document.getElementById("wallFromInput").value = "";
-      document.getElementById("wallMessageInput").value = "";
-      wallCircleSelect.value = "Love";
-      wallOccasionSelect.value = "🎉 Shout-Out";
-      toggleWallCustomCircle();
-      toggleWallCustomOccasion();
-      renderAll();
-    });
-
-    function addReaction(postId, reactionKey) {
-      wallPosts = wallPosts.map((post) => {
-        if (post.id !== postId) return post;
-        const currentReactions = post.reactions || { heart: 0, clap: 0, star: 0 };
-        return {
-          ...post,
-          reactions: {
-            ...currentReactions,
-            [reactionKey]: (currentReactions[reactionKey] || 0) + 1
-          }
-        };
+      wall.unshift({
+        id: Date.now(), to: $("wallToInput").value.trim(), from: $("wallFromInput").value.trim(),
+        phone: clean10($("wallPhoneInput").value),
+        circle: getVal($("wallCircleSelect"), "wallCustomCircle", "Custom"),
+        occasion: getVal($("wallOccasionSelect"), "wallCustomOccasion", "Custom"),
+        message: $("wallMessageInput").value.trim(), date: todayKey(), r: { h: 0, c: 0, s: 0 }
       });
-      saveWallPosts();
-      renderWall();
-    }
-
-    function deleteWallPost(id) {
-      wallPosts = wallPosts.filter((post) => post.id !== id);
-      saveWallPosts();
+      save("ishqk_s5", wall);
+      $("wallToInput").value = ""; $("wallFromInput").value = ""; $("wallPhoneInput").value = ""; $("wallMessageInput").value = "";
+      resetSel($("wallCircleSelect"), "Love"); resetSel($("wallOccasionSelect"), "🎉 Shout-Out");
       renderAll();
-    }
-
-    document.querySelectorAll("#wallFilters .filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#wallFilters .filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeWallFilter = btn.dataset.occasion;
-        renderWall();
-      });
     });
 
     function renderWall() {
-      const list = document.getElementById("wallList");
-      const countLabel = document.getElementById("wallCount");
-
-      const filtered = activeWallFilter === "All"
-        ? wallPosts
-        : wallPosts.filter((p) => p.occasion === activeWallFilter);
-
-      countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "post" : "posts"}`;
-      list.innerHTML = "";
-
-      if (filtered.length === 0) {
-        list.innerHTML = '<p class="empty-msg">No wall posts in this view yet. Pin the first shout-out above!</p>';
-        return;
-      }
-
-      filtered.forEach((post) => {
-        const r = post.reactions || { heart: 0, clap: 0, star: 0 };
-        const card = document.createElement("div");
-        card.className = "wall-card";
-
-        card.innerHTML = `
-          <div class="card-top">
-            <div>
-              <span class="card-title">Shout-out to ${escapeHTML(post.to)}</span>
-              <span class="circle-tag">${escapeHTML(post.circle)}</span>
-              <span class="occasion-tag">${escapeHTML(post.occasion)}</span>
-            </div>
-          </div>
-          <div class="note-body">${escapeHTML(post.message)}</div>
+      renderFilterBar($("wallFilters"), OCCASIONS, fWall, (v) => { fWall = v; renderWall(); });
+      const list = fWall === "All" ? wall : wall.filter((w) => w.occasion === fWall);
+      $("wallCount").textContent = `${list.length} posts`;
+      $("wallList").innerHTML = list.length ? list.map((w) => `
+        <div class="item-card">
+          <div class="card-top"><div><span class="card-title">To: ${esc(w.to)}</span><span class="tag">${esc(w.circle)}</span><span class="tag green">${esc(w.occasion)}</span></div></div>
+          <div class="note-body">${esc(w.message)}</div>
           <div class="reactions-row">
-            <button type="button" class="react-btn" data-id="${post.id}" data-react="heart">❤️ ${r.heart}</button>
-            <button type="button" class="react-btn" data-id="${post.id}" data-react="clap">👏 ${r.clap}</button>
-            <button type="button" class="react-btn" data-id="${post.id}" data-react="star">🌟 ${r.star}</button>
+            <button class="react-btn" onclick="reactWall(${w.id},'h')">❤️ ${w.r.h}</button>
+            <button class="react-btn" onclick="reactWall(${w.id},'c')">👏 ${w.r.c}</button>
+            <button class="react-btn" onclick="reactWall(${w.id},'s')">🌟 ${w.r.s}</button>
           </div>
           <div class="card-footer">
-            <span>From <strong>${escapeHTML(post.from)}</strong> • ${post.date}</span>
-            <button class="delete-btn" data-id="${post.id}">Delete</button>
-          </div>
-        `;
-
-        list.appendChild(card);
-      });
-
-      list.querySelectorAll(".react-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          addReaction(Number(btn.dataset.id), btn.dataset.react);
-        });
-      });
-
-      list.querySelectorAll(".delete-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          deleteWallPost(Number(btn.dataset.id));
-        });
-      });
-    }
-
-    // =========================================
-    // STAGE 6: INSIGHTS, CHARTS & MILESTONES
-    // =========================================
-    const MILESTONES_KEY = "ishqk_stage6_milestones";
-    let milestones = JSON.parse(localStorage.getItem(MILESTONES_KEY)) || [];
-
-    const milestoneTypeSelect = document.getElementById("milestoneTypeSelect");
-    const milestoneCustomTypeRow = document.getElementById("milestoneCustomTypeRow");
-    const milestoneCustomTypeInput = document.getElementById("milestoneCustomTypeInput");
-    const toggleMilestoneCustomType = bindCustomDropdown(
-      milestoneTypeSelect,
-      milestoneCustomTypeRow,
-      milestoneCustomTypeInput
-    );
-
-    function saveMilestones() {
-      localStorage.setItem(MILESTONES_KEY, JSON.stringify(milestones));
-    }
-
-    document.getElementById("milestoneForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const person = document.getElementById("milestonePersonInput").value.trim();
-      const type = resolveDropdownValue(milestoneTypeSelect, milestoneCustomTypeInput, "Custom Milestone");
-      const dateVal = document.getElementById("milestoneDateInput").value;
-
-      if (!person || !dateVal) return;
-
-      milestones.push({
-        id: Date.now(),
-        person: person,
-        type: type,
-        date: dateVal
-      });
-
-      saveMilestones();
-      document.getElementById("milestonePersonInput").value = "";
-      document.getElementById("milestoneDateInput").value = "";
-      milestoneTypeSelect.value = "🎂 Birthday";
-      toggleMilestoneCustomType();
-      renderMilestones();
-    });
-
-    function deleteMilestone(id) {
-      milestones = milestones.filter((m) => m.id !== id);
-      saveMilestones();
-      renderMilestones();
-    }
-
-    function getDaysUntilAnnualEvent(dateStr) {
-      const today = new Date(`${getTodayKey()}T00:00:00`);
-      const parts = dateStr.split("-");
-      const month = Number(parts[1]) - 1;
-      const day = Number(parts[2]);
-
-      let next = new Date(today.getFullYear(), month, day);
-      if (next < today) {
-        next = new Date(today.getFullYear() + 1, month, day);
-      }
-      return Math.round((next - today) / (1000 * 60 * 60 * 24));
-    }
-
-    function renderMilestones() {
-      const list = document.getElementById("milestonesList");
-      const countLabel = document.getElementById("milestonesCount");
-
-      countLabel.textContent = `${milestones.length} ${milestones.length === 1 ? "date" : "dates"}`;
-      list.innerHTML = "";
-
-      if (milestones.length === 0) {
-        list.innerHTML = '<p class="empty-msg">No upcoming dates saved yet. Add one above!</p>';
-        return;
-      }
-
-      const sorted = [...milestones]
-        .map((m) => ({ ...m, daysLeft: getDaysUntilAnnualEvent(m.date) }))
-        .sort((a, b) => a.daysLeft - b.daysLeft);
-
-      sorted.forEach((m) => {
-        const badgeText =
-          m.daysLeft === 0
-            ? "🎉 Today!"
-            : m.daysLeft === 1
-            ? "Tomorrow"
-            : `In ${m.daysLeft} days`;
-
-        const card = document.createElement("div");
-        card.className = "milestone-card";
-        card.innerHTML = `
-          <div class="card-top">
-            <div>
-              <span class="card-title">${escapeHTML(m.person)}</span>
-              <span class="occasion-tag">${escapeHTML(m.type)}</span>
+            <span>From <strong>${esc(w.from)}</strong> • ${w.date}</span>
+            <div class="card-actions">
+              <button class="whatsapp-btn" onclick="waWall(${w.id})">WhatsApp 💬</button>
+              <button class="delete-btn" onclick="delItem('wall',${w.id})">Delete</button>
             </div>
-            <span class="countdown-pill ${m.daysLeft === 0 ? "today" : ""}">${badgeText}</span>
           </div>
-          <div class="card-footer">
-            <span>Date: ${m.date}</span>
-            <button class="delete-btn" data-id="${m.id}">Remove</button>
-          </div>
-        `;
-        list.appendChild(card);
-      });
-
-      list.querySelectorAll(".delete-btn").forEach((btn) => {
-        btn.addEventListener("click", () => deleteMilestone(Number(btn.dataset.id)));
-      });
+        </div>`).join("") : '<p class="empty-msg">No wall posts yet.</p>';
     }
+    window.reactWall = (id, k) => { const w = wall.find((x) => x.id === id); if (w) { w.r[k]++; save("ishqk_s5", wall); renderWall(); } };
+    window.waWall = (id) => { const w = wall.find((x) => x.id === id); if (w) sendWhatsApp(w.to, w.message, w.phone); };
+
+    // INSIGHTS & MILESTONES
+    $("milestoneForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      milestones.push({
+        id: Date.now(), person: $("milestonePersonInput").value.trim(),
+        type: getVal($("milestoneTypeSelect"), "milestoneCustomType", "Custom"),
+        date: $("milestoneDateInput").value
+      });
+      save("ishqk_s6", milestones);
+      $("milestonePersonInput").value = ""; $("milestoneDateInput").value = "";
+      resetSel($("milestoneTypeSelect"), "🎂 Birthday");
+      renderAll();
+    });
 
     function renderInsights() {
-      const kpiContainer = document.getElementById("insightsKpis");
-      const chartContainer = document.getElementById("circleBreakdownChart");
+      const total = progress.dates.length + notes.length + memories.length + wall.length;
+      $("insightsKpis").innerHTML = `
+        <div class="kpi-card"><strong>${total}</strong><span>Total Acts & Records</span></div>
+        <div class="kpi-card"><strong>${notes.length + wall.length}</strong><span>Notes & Shout-Outs</span></div>
+        <div class="kpi-card"><strong>${memories.length}</strong><span>Jar Memories</span></div>
+        <div class="kpi-card"><strong>${people.length}</strong><span>People in Circles</span></div>`;
 
-      const totalInteractions =
-        progress.completedDates.length + notes.length + memories.length + wallPosts.length;
+      const counts = { Love: 0, Family: 0, Friends: 0, "Work Family": 0 };
+      [...notes, ...memories, ...wall].forEach((x) => { counts[x.circle] = (counts[x.circle] || 0) + 1; });
+      const max = Math.max(1, ...Object.values(counts));
+      $("circleBreakdownChart").innerHTML = Object.entries(counts).map(([k, v]) =>
+        `<div class="bar-row"><div class="bar-label"><span>${esc(k)}</span><span>${v}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div></div>`
+      ).join("");
 
-      const recipientCounts = {};
-      notes.forEach((n) => {
-        recipientCounts[n.recipient] = (recipientCounts[n.recipient] || 0) + 1;
-      });
-      memories.forEach((m) => {
-        recipientCounts[m.who] = (recipientCounts[m.who] || 0) + 1;
-      });
-      wallPosts.forEach((w) => {
-        recipientCounts[w.to] = (recipientCounts[w.to] || 0) + 1;
-      });
-
-      let topPerson = "—";
-      let topCount = 0;
-      Object.entries(recipientCounts).forEach(([name, count]) => {
-        if (count > topCount) {
-          topPerson = name;
-          topCount = count;
-        }
-      });
-
-      kpiContainer.innerHTML = `
-        <div class="kpi-card">
-          <strong>${totalInteractions}</strong>
-          <span>Total Acts & Records</span>
-        </div>
-        <div class="kpi-card">
-          <strong>${notes.length + wallPosts.length}</strong>
-          <span>Notes & Shout-Outs</span>
-        </div>
-        <div class="kpi-card">
-          <strong>${memories.length}</strong>
-          <span>Jar Memories</span>
-        </div>
-        <div class="kpi-card">
-          <strong>${escapeHTML(topPerson)}</strong>
-          <span>Most Appreciated (${topCount})</span>
-        </div>
-      `;
-
-      const circleCounts = {
-        Love: 0,
-        Family: 0,
-        Friends: 0,
-        "Work Family": 0
-      };
-
-      [...notes, ...memories, ...wallPosts].forEach((item) => {
-        const c = item.circle || "Other";
-        circleCounts[c] = (circleCounts[c] || 0) + 1;
-      });
-
-      const entries = Object.entries(circleCounts);
-      const maxVal = Math.max(1, ...entries.map(([, val]) => val));
-
-      chartContainer.innerHTML = entries
-        .map(([circleName, count]) => {
-          const pct = Math.round((count / maxVal) * 100);
-          return `
-            <div class="bar-row">
-              <div class="bar-label">
-                <span>${escapeHTML(circleName)}</span>
-                <span>${count}</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width: ${pct}%;"></div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+      $("milestonesCount").textContent = `${milestones.length} dates`;
+      const t = new Date(`${todayKey()}T00:00:00`);
+      $("milestonesList").innerHTML = milestones.length ? milestones.map((m) => {
+        const [, mo, da] = m.date.split("-").map(Number);
+        let next = new Date(t.getFullYear(), mo - 1, da);
+        if (next < t) next = new Date(t.getFullYear() + 1, mo - 1, da);
+        const left = Math.round((next - t) / 86400000);
+        return `<div class="item-card"><div class="card-top"><div><span class="card-title">${esc(m.person)}</span><span class="tag green">${esc(m.type)}</span></div><span class="countdown-pill ${left===0?"today":""}">${left===0?"🎉 Today!":`In ${left}d`}</span></div><div class="card-footer"><span>${m.date}</span><button class="delete-btn" onclick="delItem('milestones',${m.id})">Remove</button></div></div>`;
+      }).join("") : '<p class="empty-msg">No special dates saved yet.</p>';
     }
 
-    // =========================================
-    // DATA EXPORTS (CSV & JSON)
-    // =========================================
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const rows = [["record_type", "person", "circle", "tag_or_occasion", "date", "message"]];
+    window.delItem = (type, id) => {
+      if (type === "people") { people = people.filter((x) => x.id !== id); save("ishqk_s3", people); }
+      if (type === "notes") { notes = notes.filter((x) => x.id !== id); save("ishqk_s2", notes); }
+      if (type === "memories") { memories = memories.filter((x) => x.id !== id); save("ishqk_s4", memories); }
+      if (type === "wall") { wall = wall.filter((x) => x.id !== id); save("ishqk_s5", wall); }
+      if (type === "milestones") { milestones = milestones.filter((x) => x.id !== id); save("ishqk_s6", milestones); }
+      renderAll();
+    };
 
-      notes.forEach((n) => {
-        rows.push(["note", n.recipient, n.circle, "", n.date, n.message]);
-      });
-      memories.forEach((m) => {
-        rows.push(["memory", m.who, m.circle, m.tag, m.date, m.text]);
-      });
-      wallPosts.forEach((w) => {
-        rows.push(["wall_post", w.to, w.circle, w.occasion, w.date, w.message]);
-      });
-
-      const csvContent = rows
-        .map((row) =>
-          row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")
-        )
-        .join("\n");
-
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+    // EXPORTS
+    $("exportCsvBtn").addEventListener("click", () => {
+      const rows = [["type","person","phone","circle","tag","date","message"],
+        ...notes.map((n) => ["note", n.recipient, n.phone ? "+91"+n.phone : "", n.circle, "", n.date, n.message]),
+        ...memories.map((m) => ["memory", m.who, "", m.circle, m.tag, m.date, m.text]),
+        ...wall.map((w) => ["wall", w.to, w.phone ? "+91"+w.phone : "", w.circle, w.occasion, w.date, w.message])
+      ];
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `ishqk-analytics-${getTodayKey()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+      a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map((c) => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n")], { type: "text/csv" }));
+      a.download = `ishqk-${todayKey()}.csv`; a.click();
+    });
+    $("exportJsonBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ progress, notes, people, memories, wall, milestones }, null, 2)], { type: "application/json" }));
+      a.download = `ishqk-${todayKey()}.json`; a.click();
     });
 
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const payload = {
-        app: "IshQk",
-        exportedAt: new Date().toISOString(),
-        stage1_progress: progress,
-        stage2_notes: notes,
-        stage3_people: people,
-        stage4_memories: memories,
-        stage5_wall_posts: wallPosts,
-        stage6_milestones: milestones
-      };
-
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `ishqk-backup-${getTodayKey()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    function escapeHTML(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function renderAll() {
-      renderPeopleDropdown();
-      renderNudges();
-      renderPeople();
-      renderNotes();
-      renderMemories();
-      renderWall();
-      renderMilestones();
-      renderInsights();
-    }
-
-    renderStage1();
+    function renderAll() { renderDaily(); renderCircles(); renderNotes(); renderMemories(); renderWall(); renderInsights(); }
     renderAll();
   </script>
 </body>
